@@ -52,6 +52,7 @@ type BranchRecord = {
   postalCode: string;
   formattedAddress: string;
   phone: string;
+  timezone: string;
   createdAt: Date;
   deletedAt: Date | null;
   countryId: string;
@@ -149,6 +150,7 @@ const baseBranches = (): BranchRecord[] => [
     postalCode: '01234-567',
     formattedAddress: 'Rua Teste 123, Centro, São Paulo, SP 01234-567, BR',
     phone: '(11) 99999-9999',
+    timezone: 'America/Sao_Paulo',
     createdAt: new Date('2024-01-01T10:00:00.000Z'),
     deletedAt: null,
     countryId: 'mock-country-br',
@@ -167,6 +169,7 @@ const baseBranches = (): BranchRecord[] => [
     postalCode: '10001',
     formattedAddress: '123 Main St, Apt 4B, New York, NY 10001, US',
     phone: '(555) 123-4567',
+    timezone: 'America/New_York',
     createdAt: new Date('2024-01-02T10:00:00.000Z'),
     deletedAt: null,
     countryId: 'mock-country-us',
@@ -186,6 +189,7 @@ const baseBranches = (): BranchRecord[] => [
     formattedAddress:
       'Rua Antiga 456, Old District, Rio de Janeiro, RJ 20000-000, BR',
     phone: '(21) 88888-8888',
+    timezone: 'America/Sao_Paulo',
     createdAt: new Date('2024-01-03T10:00:00.000Z'),
     deletedAt: new Date('2024-01-04T10:00:00.000Z'),
     countryId: 'mock-country-br',
@@ -204,6 +208,7 @@ const baseBranches = (): BranchRecord[] => [
     postalCode: '94104',
     formattedAddress: '400 Market Street, San Francisco, CA 94104, US',
     phone: '(415) 555-0100',
+    timezone: 'America/New_York',
     createdAt: new Date('2024-01-05T10:00:00.000Z'),
     deletedAt: null,
     countryId: 'mock-country-us',
@@ -409,6 +414,7 @@ describe('Branches API Contracts', () => {
           customerId: expect.any(String),
           formattedAddress: expect.any(String),
           phone: expect.any(String),
+          timezone: expect.any(String),
           deletedAt: null,
         }),
       );
@@ -535,6 +541,7 @@ describe('Branches API Contracts', () => {
             postalCode: data.postalCode,
             formattedAddress: data.formattedAddress,
             phone: data.phone,
+            timezone: data.timezone ?? 'UTC',
             createdAt: new Date('2024-01-10T10:00:00.000Z'),
             deletedAt: null,
             countryId: country.id,
@@ -709,6 +716,17 @@ describe('Branches API Contracts', () => {
       );
       expect(branchIds).not.toContain('branch-3');
       expect(branchIds).not.toContain('branch-4');
+
+      const listed = response.body.data.branches as Array<{
+        id: string;
+        timezone: string;
+      }>;
+      expect(listed.find(branch => branch.id === 'branch-1')?.timezone).toBe(
+        'America/Sao_Paulo',
+      );
+      expect(listed.find(branch => branch.id === 'branch-2')?.timezone).toBe(
+        'America/New_York',
+      );
     });
 
     it('should deny access when user lacks customer permission', async () => {

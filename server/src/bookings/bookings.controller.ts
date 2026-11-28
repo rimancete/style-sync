@@ -544,15 +544,17 @@ export class BookingsController {
     status: 400,
     description: 'Bad Request - Invalid date format or mismatched entities',
   })
-  @ApiResponse({ status: 404, description: 'Branch or service not found' })
+  @ApiResponse({
+    status: 404,
+    description:
+      'Customer slug is unknown or inactive, or the branch does not belong to that customer',
+  })
   @ApiResponse({ status: 422, description: 'Validation error' })
   async checkAvailability(
     @Param('customerSlug') customerSlug: string,
     @Query() query: AvailabilityQueryDto,
   ): Promise<AvailabilityResponseDto> {
-    // Note: customerSlug is in URL for consistency but not used in logic
-    // Service validates branch/service belong to same customer internally
-    return this.bookingsService.checkAvailability(query);
+    return this.bookingsService.checkAvailability(customerSlug, query);
   }
   @Get('salon/:customerSlug/bookings/token/:token')
   @Public()

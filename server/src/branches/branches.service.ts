@@ -270,6 +270,7 @@ export class BranchesService {
       postalCode: branch.postalCode,
       formattedAddress: branch.formattedAddress,
       phone: branch.phone,
+      timezone: branch.timezone,
       customerId: branch.customerId,
       customerName: branch.customer?.name || '',
       createdAt: branch.createdAt,
