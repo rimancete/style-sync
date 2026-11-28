@@ -76,6 +76,12 @@ export class BranchResponseDto {
   phone: string;
 
   @ApiProperty({
+    description: 'IANA timezone of the branch',
+    example: 'America/Sao_Paulo',
+  })
+  timezone: string;
+
+  @ApiProperty({
     description: 'Customer ID that owns this branch',
     example: 'clm1234567890abcdef',
   })

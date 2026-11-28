@@ -34,6 +34,13 @@
     - [X] Branch operating hours configuration
     - [X] **Contract tests** (4 test suites, all endpoints covered)
 
+### Booking schedule validation (Issue #22)
+- [X] Create, reschedule, and auto-assign use one slot evaluator (branch hours, professional hours, break, duration, conflict)
+- [X] Closed day or outside branch hours → 400. Professional off, on break, or overlapping → 409
+- [X] `GET /api/salon/:slug/availability` 404s for an unknown or inactive slug and for a branch from another salon
+- [X] Salon branch responses include IANA `timezone`
+- [X] Existing rows are not revalidated. Status-only updates skip the schedule check. Messages stay English
+
 ### Tenant context & branding (Issue #19)
 - [X] Customer light palette gains foreground, surface, border and muted tokens; dark palette added as `dark*` columns (migration `add_theme_palettes_to_customer`)
 - [X] Branding response exposes `theme.light` and `theme.dark`; config DTOs validate hex colors (422)

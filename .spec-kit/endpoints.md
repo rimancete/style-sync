@@ -21,7 +21,7 @@ Global prefix: `/api`. All responses wrapped in `{ "data": ... }` except `/healt
 | POST | `/api/salon/:customerSlug/auth/login` | Salon login for a CLIENT linked to the salon; that salon becomes `defaultCustomerId`. 401 bad credentials, 403 non-CLIENT or not linked, 404 unknown/inactive salon |
 | POST | `/api/salon/:customerSlug/auth/register` | Customer-scoped user registration (creates or links user) |
 | GET | `/api/customers/branding/:slug` | Get tenant branding: favicons, `documentTitle`, `theme.light` and `theme.dark` (see below) |
-| GET | `/api/salon/:customerSlug/availability` | Public availability check for a branch+service+date |
+| GET | `/api/salon/:customerSlug/availability` | Public availability check for a branch+service+date. Unknown or inactive slug, or a branch from another salon, returns 404 |
 
 ### Admin Endpoints (JWT + ADMIN role)
 
@@ -110,7 +110,7 @@ BrandingPalette = {
 
 | Method | Path | Auth | Purpose |
 |--------|------|------|---------|
-| GET | `/api/salon/:slug/branches` | JWT | List branches for customer |
+| GET | `/api/salon/:slug/branches` | JWT | List branches for customer. Each branch includes IANA `timezone` |
 | POST | `/api/salon/:slug/branches` | ADMIN | Create branch |
 | GET | `/api/salon/:slug/branches/:id` | JWT | Get branch |
 | PATCH | `/api/salon/:slug/branches/:id` | ADMIN | Update branch |
@@ -154,7 +154,7 @@ BrandingPalette = {
 | POST | `/api/salon/:slug/bookings/confirm` | PUBLIC | Confirm booking by token (→ CONFIRMED) |
 | DELETE | `/api/salon/:slug/bookings/cancel/:token` | PUBLIC | Cancel booking by token |
 | GET | `/api/salon/:slug/bookings/token/:token` | PUBLIC | Get booking details by confirmation token |
-| GET | `/api/salon/:slug/availability` | PUBLIC | Available time slots for branch+service+date |
+| GET | `/api/salon/:slug/availability` | PUBLIC | Available time slots for branch+service+date. 404 when the slug is unknown or inactive, or `branchId` belongs to another salon |
 
 ---
 

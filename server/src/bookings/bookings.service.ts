@@ -22,6 +22,14 @@ import { SchedulesService } from '../schedules/schedules.service';
 import { randomUUID } from 'crypto';
 import { format } from 'date-fns';
 import { TZDate, tzOffset } from '@date-fns/tz';
+import {
+  BRANCH_CLOSED_MESSAGE,
+  evaluateSlot,
+  intervalsOverlap,
+  PROFESSIONAL_UNAVAILABLE_MESSAGE,
+  type SlotBooking,
+  type SlotRejection,
+} from './slot-schedule';
 
 @Injectable()
 export class BookingsService {
@@ -207,22 +215,13 @@ export class BookingsService {
         createBookingDto.userId,
       );
 
-    // If professionalId is null, auto-assign first available
-    let assignedProfessionalId = professional?.id ?? null;
-    if (!assignedProfessionalId) {
-      assignedProfessionalId = await this.findAvailableProfessional(
-        createBookingDto.branchId,
-        createBookingDto.serviceId,
-        scheduledAt,
-      );
-    } else {
-      // Validate no conflict for specified professional
-      await this.validateNoConflict(
-        assignedProfessionalId,
-        scheduledAt,
-        service.duration,
-      );
-    }
+    const assignedProfessionalId = await this.resolveProfessional(
+      professional?.id ?? null,
+      createBookingDto.branchId,
+      createBookingDto.serviceId,
+      scheduledAt,
+      service.duration,
+    );
 
     // Calculate price from ServicePricing
     const totalPrice = await this.calculatePrice(
@@ -284,22 +283,13 @@ export class BookingsService {
     // Validate user doesn't have overlapping bookings
     await this.validateUserNoConflict(userId, scheduledAt, service.duration);
 
-    // If professionalId is null, auto-assign first available
-    let assignedProfessionalId = professional?.id ?? null;
-    if (!assignedProfessionalId) {
-      assignedProfessionalId = await this.findAvailableProfessional(
-        createCustomerBookingDto.branchId,
-        createCustomerBookingDto.serviceId,
-        scheduledAt,
-      );
-    } else {
-      // Validate no conflict for specified professional
-      await this.validateNoConflict(
-        assignedProfessionalId,
-        scheduledAt,
-        service.duration,
-      );
-    }
+    const assignedProfessionalId = await this.resolveProfessional(
+      professional?.id ?? null,
+      createCustomerBookingDto.branchId,
+      createCustomerBookingDto.serviceId,
+      scheduledAt,
+      service.duration,
+    );
 
     // Calculate price from ServicePricing
     const totalPrice = await this.calculatePrice(
@@ -353,15 +343,18 @@ export class BookingsService {
       updateData.status = updateBookingDto.status;
     }
 
-    // Handle rescheduling
-    if (updateBookingDto.scheduledAt) {
-      const newScheduledAt = new Date(updateBookingDto.scheduledAt);
+    const timeChanges = updateBookingDto.scheduledAt !== undefined;
+    const professionalChanges = updateBookingDto.professionalId !== undefined;
 
-      if (newScheduledAt <= new Date()) {
+    if (timeChanges || professionalChanges) {
+      const scheduledAt = timeChanges
+        ? new Date(updateBookingDto.scheduledAt as string)
+        : new Date(existingBooking.scheduledAt);
+
+      if (scheduledAt <= new Date()) {
         throw new BadRequestException('Scheduled time must be in the future');
       }
 
-      // Get service duration for conflict check
       const service = await this.db.service.findUnique({
         where: { id: existingBooking.serviceId },
       });
@@ -370,47 +363,56 @@ export class BookingsService {
         throw new NotFoundException('Service not found');
       }
 
-      // Validate no conflict at new time
-      const professionalId =
-        updateBookingDto.professionalId !== undefined
-          ? updateBookingDto.professionalId
-          : existingBooking.professionalId;
+      let professionalId = professionalChanges
+        ? updateBookingDto.professionalId
+        : existingBooking.professionalId;
 
       if (professionalId) {
-        await this.validateNoConflict(
+        if (professionalChanges) {
+          const professional = await this.db.professional.findFirst({
+            where: {
+              id: professionalId,
+              isActive: true,
+              branches: {
+                some: {
+                  branchId: existingBooking.branchId,
+                },
+              },
+            },
+          });
+
+          if (!professional) {
+            throw new NotFoundException(
+              'Professional not found or not available at this branch',
+            );
+          }
+        }
+
+        await this.assertSlotBookable({
+          branchId: existingBooking.branchId,
           professionalId,
-          newScheduledAt,
-          service.duration,
-          id, // Exclude current booking from conflict check
+          scheduledAt,
+          durationMinutes: service.duration,
+          excludeBookingId: id,
+        });
+      } else {
+        professionalId = await this.findAvailableProfessional(
+          existingBooking.branchId,
+          existingBooking.serviceId,
+          scheduledAt,
+          id,
         );
       }
 
-      updateData.scheduledAt = newScheduledAt;
-    }
-
-    // Handle professional change
-    if (updateBookingDto.professionalId !== undefined) {
-      if (updateBookingDto.professionalId) {
-        // Validate professional exists and belongs to correct branch
-        const professional = await this.db.professional.findFirst({
-          where: {
-            id: updateBookingDto.professionalId,
-            isActive: true,
-            branches: {
-              some: {
-                branchId: existingBooking.branchId,
-              },
-            },
-          },
-        });
-
-        if (!professional) {
-          throw new NotFoundException(
-            'Professional not found or not available at this branch',
-          );
-        }
+      if (timeChanges) {
+        updateData.scheduledAt = scheduledAt;
       }
-      updateData.professionalId = updateBookingDto.professionalId;
+      if (
+        professionalChanges ||
+        professionalId !== existingBooking.professionalId
+      ) {
+        updateData.professionalId = professionalId;
+      }
     }
 
     const whereClause = customerId ? { id, customerId } : { id };
@@ -614,6 +616,7 @@ export class BookingsService {
    * @param query - Availability query parameters
    */
   async checkAvailability(
+    customerSlug: string,
     query: AvailabilityQueryDto,
   ): Promise<AvailabilityResponseDto> {
     // Validate date format and that it's a valid date
@@ -633,12 +636,27 @@ export class BookingsService {
       throw new BadRequestException('Invalid date provided');
     }
 
-    // Validate branch and service
+    const customer = await this.db.customer.findUnique({
+      where: { urlSlug: customerSlug },
+    });
+
+    if (!customer) {
+      throw new NotFoundException(
+        `Customer with URL slug '${customerSlug}' not found`,
+      );
+    }
+
+    if (!customer.isActive) {
+      throw new NotFoundException(
+        `Customer with URL slug '${customerSlug}' is not active`,
+      );
+    }
+
     const branch = await this.db.branch.findUnique({
       where: { id: query.branchId, deletedAt: null },
     });
 
-    if (!branch) {
+    if (branch?.customerId !== customer.id) {
       throw new NotFoundException(`Branch with ID ${query.branchId} not found`);
     }
 
@@ -851,6 +869,13 @@ export class BookingsService {
       },
     });
 
+    const slotBookings: SlotBooking[] = bookings.map(booking => ({
+      id: booking.id,
+      professionalId: booking.professionalId,
+      scheduledAt: booking.scheduledAt,
+      durationMinutes: booking.service.duration,
+    }));
+
     // 7. Generate Slots
     // Iterate from branch start to branch end
     for (
@@ -873,85 +898,49 @@ export class BookingsService {
         branchTimezone,
       );
 
-      // Check if slot + duration exceeds branch closing time
-      if (currentMinutes + duration > branchEndMinutes) {
-        continue;
-      }
-
-      // Format time as HH:mm
       const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
 
-      // Format ISO timestamp
       const isoTimestamp = format(
         slotTimeInBranchTZ,
         "yyyy-MM-dd'T'HH:mm:ssxxx",
       );
 
-      // Check availability for each professional
       let anyAvailable = false;
       let availableProfessionalId: string | undefined;
+      let blockedByBranch = false;
 
       for (const p of professionals) {
         const pSchedule = professionalSchedules.find(
           ps => ps.professionalId === p.id,
         )?.schedule;
 
-        // If professional has no schedule or is closed, they are not available
-        // If professional has no schedule, we assume they follow branch hours?
-        // Let's assume strict: no schedule = not working.
-        // Or maybe default to branch hours?
-        // For now, let's assume if no schedule record, they are NOT working (safe default).
-        // But in seed we created schedules for all.
-        if (!pSchedule || pSchedule.isClosed) {
-          continue;
-        }
-
-        // Check professional hours
-        const [pStartH, pStartM] = pSchedule.startTime.split(':').map(Number);
-        const [pEndH, pEndM] = pSchedule.endTime.split(':').map(Number);
-        const pStartMinutes = pStartH * 60 + pStartM;
-        const pEndMinutes = pEndH * 60 + pEndM;
+        const rejection = evaluateSlot({
+          branchSchedule,
+          professionalSchedule: pSchedule ?? null,
+          startMinutes: currentMinutes,
+          durationMinutes: duration,
+          slotStart: slotTimeInBranchTZ,
+          professionalId: p.id,
+          bookings: slotBookings,
+        });
 
         if (
-          currentMinutes < pStartMinutes ||
-          currentMinutes + duration > pEndMinutes
+          rejection === 'branch_closed' ||
+          rejection === 'outside_branch_hours'
         ) {
-          continue;
+          blockedByBranch = true;
+          break;
         }
 
-        // Check break
-        if (pSchedule.breakStartTime && pSchedule.breakEndTime) {
-          const [bStartH, bStartM] = pSchedule.breakStartTime
-            .split(':')
-            .map(Number);
-          const [bEndH, bEndM] = pSchedule.breakEndTime.split(':').map(Number);
-          const bStartMinutes = bStartH * 60 + bStartM;
-          const bEndMinutes = bEndH * 60 + bEndM;
-
-          // If slot overlaps with break
-          // Slot interval: [current, current + duration]
-          // Break interval: [bStart, bEnd]
-          if (
-            currentMinutes < bEndMinutes &&
-            currentMinutes + duration > bStartMinutes
-          ) {
-            continue;
-          }
-        }
-
-        // Check booking conflicts (using Date objects for proper UTC comparison)
-        const hasConflict = this.checkTimeSlotConflict(
-          p.id,
-          slotTimeInBranchTZ,
-          duration,
-          bookings,
-        );
-
-        if (!hasConflict) {
+        if (!rejection) {
           anyAvailable = true;
           availableProfessionalId = p.id;
-          break; // Found one available professional, that's enough for "any"
+          break;
         }
+      }
+
+      if (blockedByBranch) {
+        continue;
       }
 
       slots.push({
@@ -968,57 +957,46 @@ export class BookingsService {
   }
 
   /**
-   * HELPER: Check if a time slot conflicts with existing bookings
-   * @param professionalId - Professional ID
-   * @param slotTime - Start time of the slot
-   * @param duration - Service duration in minutes
-   * @param bookings - Existing bookings to check against
-   * @returns True if there is a conflict
+   * Assigns an explicit professional or the first active professional at the branch who can take the slot.
    */
-  private checkTimeSlotConflict(
-    professionalId: string,
-    slotTime: Date,
-    duration: number,
-    bookings: Array<{
-      professionalId: string | null;
-      scheduledAt: Date;
-      service: { duration: number };
-    }>,
-  ): boolean {
-    const slotEnd = new Date(slotTime.getTime() + duration * 60000);
-
-    for (const booking of bookings) {
-      if (booking.professionalId !== professionalId) {
-        continue;
-      }
-
-      const bookingStart = booking.scheduledAt;
-      const bookingEnd = new Date(
-        bookingStart.getTime() + booking.service.duration * 60000,
+  private async resolveProfessional(
+    professionalId: string | null,
+    branchId: string,
+    serviceId: string,
+    scheduledAt: Date,
+    durationMinutes: number,
+    excludeBookingId?: string,
+  ): Promise<string> {
+    if (!professionalId) {
+      return this.findAvailableProfessional(
+        branchId,
+        serviceId,
+        scheduledAt,
+        excludeBookingId,
       );
-
-      // Check for overlap: slot overlaps if it starts before booking ends and ends after booking starts
-      if (slotTime < bookingEnd && slotEnd > bookingStart) {
-        return true;
-      }
     }
 
-    return false;
+    await this.assertSlotBookable({
+      branchId,
+      professionalId,
+      scheduledAt,
+      durationMinutes,
+      excludeBookingId,
+    });
+
+    return professionalId;
   }
 
   /**
-   * HELPER: Find first available professional for a time slot
-   * @param branchId - Branch ID
-   * @param serviceId - Service ID
-   * @param scheduledAt - Scheduled time
-   * @returns Professional ID
+   * Finds the first active professional at the branch who is working and free.
+   * Branch-closed and outside-hours results are 400. Nobody working is 409.
    */
   async findAvailableProfessional(
     branchId: string,
     serviceId: string,
     scheduledAt: Date,
+    excludeBookingId?: string,
   ): Promise<string> {
-    // Get service to know duration
     const service = await this.db.service.findUnique({
       where: { id: serviceId },
     });
@@ -1027,7 +1005,6 @@ export class BookingsService {
       throw new NotFoundException('Service not found');
     }
 
-    // Get all active professionals at this branch
     const professionalBranches = await this.db.professionalBranch.findMany({
       where: {
         branchId,
@@ -1044,26 +1021,120 @@ export class BookingsService {
       throw new NotFoundException('No professionals available at this branch');
     }
 
-    // Check each professional for conflicts
+    let branchRejection: SlotRejection | null = null;
+
     for (const pb of professionalBranches) {
-      try {
-        await this.validateNoConflict(
-          pb.professional.id,
-          scheduledAt,
-          service.duration,
-        );
-        // If no exception thrown, this professional is available
+      const rejection = await this.evaluatePersistedSlot({
+        branchId,
+        professionalId: pb.professional.id,
+        scheduledAt,
+        durationMinutes: service.duration,
+        excludeBookingId,
+      });
+
+      if (!rejection) {
         return pb.professional.id;
-        // No need to handle 'error', just let the loop continue.
-        // The 'error' variable was unused, so we can omit it for clarity.
-      } catch {
-        continue;
       }
+
+      if (
+        rejection === 'branch_closed' ||
+        rejection === 'outside_branch_hours'
+      ) {
+        branchRejection = rejection;
+      }
+    }
+
+    if (branchRejection) {
+      throw new BadRequestException(BRANCH_CLOSED_MESSAGE);
     }
 
     throw new ConflictException(
       'No professionals available at the requested time',
     );
+  }
+
+  /**
+   * Rejects a write when the slot falls outside the branch or professional schedule, or overlaps another booking.
+   */
+  private async assertSlotBookable(input: {
+    branchId: string;
+    professionalId: string;
+    scheduledAt: Date;
+    durationMinutes: number;
+    excludeBookingId?: string;
+  }): Promise<void> {
+    const rejection = await this.evaluatePersistedSlot(input);
+
+    if (!rejection) {
+      return;
+    }
+
+    if (rejection === 'branch_closed' || rejection === 'outside_branch_hours') {
+      throw new BadRequestException(BRANCH_CLOSED_MESSAGE);
+    }
+
+    throw new ConflictException(PROFESSIONAL_UNAVAILABLE_MESSAGE);
+  }
+
+  private async evaluatePersistedSlot(input: {
+    branchId: string;
+    professionalId: string;
+    scheduledAt: Date;
+    durationMinutes: number;
+    excludeBookingId?: string;
+  }): Promise<SlotRejection | null> {
+    const branch = await this.db.branch.findUnique({
+      where: { id: input.branchId },
+      select: { timezone: true },
+    });
+
+    if (!branch) {
+      throw new NotFoundException(`Branch with ID ${input.branchId} not found`);
+    }
+
+    const zoned = new TZDate(input.scheduledAt.getTime(), branch.timezone);
+    const startMinutes = zoned.getHours() * 60 + zoned.getMinutes();
+
+    const [branchSchedule, professionalSchedule, bookings] = await Promise.all([
+      this.schedulesService.getBranchScheduleForDay(
+        input.branchId,
+        zoned.getDay(),
+      ),
+      this.schedulesService.getProfessionalScheduleForDay(
+        input.professionalId,
+        zoned.getDay(),
+      ),
+      this.db.booking.findMany({
+        where: {
+          professionalId: input.professionalId,
+          id: input.excludeBookingId
+            ? { not: input.excludeBookingId }
+            : undefined,
+          status: {
+            in: [BookingStatus.PENDING, BookingStatus.CONFIRMED],
+          },
+        },
+        include: {
+          service: true,
+        },
+      }),
+    ]);
+
+    return evaluateSlot({
+      branchSchedule,
+      professionalSchedule,
+      startMinutes,
+      durationMinutes: input.durationMinutes,
+      slotStart: input.scheduledAt,
+      professionalId: input.professionalId,
+      excludeBookingId: input.excludeBookingId,
+      bookings: bookings.map(booking => ({
+        id: booking.id,
+        professionalId: booking.professionalId,
+        scheduledAt: booking.scheduledAt,
+        durationMinutes: booking.service.duration,
+      })),
+    });
   }
 
   /**
@@ -1241,9 +1312,9 @@ export class BookingsService {
     duration: number,
     excludeBookingId?: string,
   ): Promise<void> {
-    const bookingEnd = new Date(scheduledAt.getTime() + duration * 60000);
+    const slotStartMs = scheduledAt.getTime();
+    const slotEndMs = slotStartMs + duration * 60_000;
 
-    // Find overlapping bookings for this professional
     const conflictingBookings = await this.db.booking.findMany({
       where: {
         professionalId,
@@ -1258,16 +1329,13 @@ export class BookingsService {
     });
 
     for (const booking of conflictingBookings) {
-      const existingStart = booking.scheduledAt;
-      const existingEnd = new Date(
-        existingStart.getTime() + booking.service.duration * 60000,
-      );
+      const bookingStartMs = booking.scheduledAt.getTime();
+      const bookingEndMs = bookingStartMs + booking.service.duration * 60_000;
 
-      // Check for overlap
-      if (scheduledAt < existingEnd && bookingEnd > existingStart) {
-        throw new ConflictException(
-          'Professional is not available at the requested time',
-        );
+      if (
+        intervalsOverlap(slotStartMs, slotEndMs, bookingStartMs, bookingEndMs)
+      ) {
+        throw new ConflictException(PROFESSIONAL_UNAVAILABLE_MESSAGE);
       }
     }
   }

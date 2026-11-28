@@ -169,6 +169,7 @@ describe('Bookings API (Contract Tests)', () => {
         stateProvince: 'TS',
         postalCode: '12345',
         formattedAddress: '123 Test St, Test City, TS 12345',
+        timezone: 'UTC',
         countryId: country.id,
         customerId: testCustomer.id,
       },
@@ -241,6 +242,36 @@ describe('Bookings API (Contract Tests)', () => {
       },
     });
 
+    for (let day = 0; day <= 6; day += 1) {
+      await db.branchSchedule.create({
+        data: {
+          branchId: testBranch.id,
+          dayOfWeek: day,
+          startTime: '09:00',
+          endTime: '18:00',
+          isClosed: false,
+        },
+      });
+      await db.professionalSchedule.create({
+        data: {
+          professionalId: testProfessional1.id,
+          dayOfWeek: day,
+          startTime: '09:00',
+          endTime: '18:00',
+          isClosed: false,
+        },
+      });
+      await db.professionalSchedule.create({
+        data: {
+          professionalId: testProfessional2.id,
+          dayOfWeek: day,
+          startTime: '09:00',
+          endTime: '18:00',
+          isClosed: false,
+        },
+      });
+    }
+
     // Create users
     testUser = await db.user.create({
       data: {
@@ -265,6 +296,14 @@ describe('Bookings API (Contract Tests)', () => {
     // Delete in correct order to respect foreign key constraints
     await db.booking.deleteMany({
       where: { customerId: testCustomer.id },
+    });
+    await db.professionalSchedule.deleteMany({
+      where: {
+        professionalId: { in: [testProfessional1.id, testProfessional2.id] },
+      },
+    });
+    await db.branchSchedule.deleteMany({
+      where: { branchId: testBranch.id },
     });
     await db.professionalBranch.deleteMany({
       where: { branchId: testBranch.id },

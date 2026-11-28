@@ -2275,3 +2275,7 @@ enum BookingStatus {
 - [x] Global validation pipes
 - [x] Error response standardization
 - [x] Input sanitization
+
+### Issue #22: Booking schedule validation
+
+Writes now share `evaluateSlot` with availability. A closed day or a time outside branch hours is `400` (`Branch is closed at the requested time`). A professional with no schedule, a day off, a break overlap, or a booking overlap is `409` (`Professional is not available at the requested time`). Auto-assign still walks active professionals at the branch and returns `409` `No professionals available at the requested time` when the branch is open but nobody is free. Confirm-by-token still rechecks overlap only, so a status change does not revalidate hours. Availability resolves the slug the same way as branding (unknown or inactive → `404`) and rejects another salon's branch with `404`. `BranchResponseDto.timezone` is additive. The seed was left as-is.
