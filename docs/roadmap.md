@@ -14,7 +14,7 @@ Ao planejar uma nova tarefa:
 
 Os arquivos em `tasks/client/` e `tasks/server/` são legado e não devem ser usados como referência.
 
-_Última atualização: 2026-11-14._
+_Última atualização: 2026-11-28._
 
 Este roadmap e as regras Engram 3.4 em `.cursor/rules/engram.mdc` (`project` explícito, `expected_project`) entram neste branch da [#19](https://github.com/rimancete/style-sync/issues/19); a atualização do sequenciamento não ficou para uma Issue à parte.
 
@@ -66,7 +66,7 @@ O épico [#10 Login flow](https://github.com/rimancete/style-sync/issues/10) cob
 | 2 | BUS | Login API integration | Mensagens por status, redirect por role, guard de `/admin`, testes de tela | #11 | [#12](https://github.com/rimancete/style-sync/issues/12) concluída |
 | 3 | BUS | Register API integration | RHF + Zod, rota `/salon/:slug/register`, fluxo `428` → diálogo de confirmação → `confirmLink: true`. Confirmação de senha e termos só no client. O link de criar conta sai de `/login` (não há slug) e volta na tarefa de tenant. A máscara e a validação do telefone fecharam na [#17](https://github.com/rimancete/style-sync/issues/17). | #11 | [#15](https://github.com/rimancete/style-sync/issues/15) e [#17](https://github.com/rimancete/style-sync/issues/17) concluídas |
 | 4 | BUS | Tenant context & branding | **Em andamento neste branch.** Issue única, client e servidor. `/salon/:slug/login` e `/salon/:slug/register` usam o tema do salão; `/login` fica neutro, só para ADMIN e STAFF. A área do CLIENT passa para `/salon/:slug/...` e a troca de salão muda o slug da URL e reaplica branding, sem reload. Admin escolhe a empresa ativa e mantém o tema do sistema. Modo claro e escuro em todo o app, seguindo o SO e com escolha persistida. Shell de usuário e admin segue o design system. No servidor: login salon-scoped, paletas `theme.light` e `theme.dark`, seed de Acme (ouro) e Elite (rosa). | #11, #15 e #17 concluídas | [#19](https://github.com/rimancete/style-sync/issues/19) |
-| 5 | BUS | Booking funnel | Branch → service → professional → availability → criar booking com `isoTimestamp`. Avaliar fatiar em duas Issues | tenant/branding ([#19](https://github.com/rimancete/style-sync/issues/19)) | ainda não criada |
+| 5 | BUS | Booking funnel | **Parte 1 implementada, aguardando merge.** Épico [#21](https://github.com/rimancete/style-sync/issues/21). Parte 1, BFU [#22](https://github.com/rimancete/style-sync/issues/22): criação, reagendamento e autoatribuição respeitam a escala da filial e do profissional; a disponibilidade confere o slug; `timezone` entra no DTO da filial. Parte 2, BUS [#23](https://github.com/rimancete/style-sync/issues/23): filial → serviço → profissional → availability → criar booking `PENDING` com `isoTimestamp`. A #23 depende da #22 em `develop` | tenant/branding ([#19](https://github.com/rimancete/style-sync/issues/19)) | [#21](https://github.com/rimancete/style-sync/issues/21) |
 | 6 | BUS | Confirm/cancel by token | Páginas públicas de confirmação e cancelamento | Booking funnel; e-mail é `BFU` paralelo (o token já volta na resposta) | ainda não criada |
 | 7 | BUS | My bookings | Listagem e cancelamento dos agendamentos do usuário | Booking funnel | ainda não criada |
 | 8 | FFU | Test structure and docs | Herda `FFU-005`, `FFU-006`, `FFU-008` do backlog legado. Decidir entre Issue própria ou diluir em cada entrega | — | ainda não criada |
@@ -80,6 +80,7 @@ Sem Issue ainda. Cada uma vira tarefa quando a entrega de frontend que a exige e
 | BFU | Booking confirmation email | O `confirmationToken` só volta no body; o usuário não recebe o link | Antes ou junto de Confirm/cancel by token, se o fluxo depender de e-mail |
 | BFU | Public catalog access | Catálogo exige JWT; não há browse anônimo | Só se o produto passar a exigir funil sem login |
 | BFU | Profile update endpoint | Não há `PATCH` de nome/telefone/senha | Quando a tela Profile for priorizada |
+| BFU | Localized API messages | As respostas (`message` e `errors` de validação) são inglês fixo; o 422 de campo já aparece na UI, e o funil de booking vai expor mais texto do servidor | Antes de uma tela passar a mostrar `APIError.message` ou `errors` como cópia para o usuário. Não bloqueia o funil de booking. Login e registro podem continuar mapeando status no client até essa Issue |
 
 ## 7. Decisões transversais já tomadas
 
