@@ -34,6 +34,11 @@
     - [X] Branch operating hours configuration
     - [X] **Contract tests** (4 test suites, all endpoints covered)
 
+### Client bookings home (Issue #25)
+- [X] Salon `DELETE /api/salon/:slug/bookings/:id` cancels only the caller's future PENDING or CONFIRMED booking (404 otherwise, 409 when it cannot be cancelled)
+- [X] Admin `DELETE /api/bookings/:id` stays unrestricted
+- [X] Booking responses include additive IANA `branchTimezone`
+
 ### Booking schedule validation (Issue #22)
 - [X] Create, reschedule, and auto-assign use one slot evaluator (branch hours, professional hours, break, duration, conflict)
 - [X] Closed day or outside branch hours → 400. Professional off, on break, or overlapping → 409

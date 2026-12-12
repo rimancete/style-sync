@@ -4557,7 +4557,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"data\": {\n    \"bookings\": [\n      {\n        \"id\": \"booking-id\",\n        \"displayId\": 1,\n        \"userId\": \"user-id\",\n        \"userName\": \"John Doe\",\n        \"customerId\": \"customer-id\",\n        \"branchId\": \"branch-id\",\n        \"branchName\": \"Downtown Branch\",\n        \"serviceId\": \"service-id\",\n        \"serviceName\": \"Haircut\",\n        \"professionalId\": \"professional-id\",\n        \"professionalName\": \"Jane Smith\",\n        \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n        \"status\": \"CONFIRMED\",\n        \"totalPrice\": \"25.00\",\n        \"currency\": \"USD\",\n        \"createdAt\": \"2025-11-15T10:00:00Z\",\n        \"updatedAt\": \"2025-11-15T10:00:00Z\"\n      }\n    ],\n    \"total\": 1,\n    \"page\": 1,\n    \"limit\": 50\n  }\n}"
+									"body": "{\n  \"data\": {\n    \"bookings\": [\n      {\n        \"id\": \"booking-id\",\n        \"displayId\": 1,\n        \"userId\": \"user-id\",\n        \"userName\": \"John Doe\",\n        \"customerId\": \"customer-id\",\n        \"branchId\": \"branch-id\",\n        \"branchName\": \"Downtown Branch\",\n        \"branchTimezone\": \"America/Sao_Paulo\",\n        \"serviceId\": \"service-id\",\n        \"serviceName\": \"Haircut\",\n        \"professionalId\": \"professional-id\",\n        \"professionalName\": \"Jane Smith\",\n        \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n        \"status\": \"CONFIRMED\",\n        \"totalPrice\": \"25.00\",\n        \"currency\": \"USD\",\n        \"createdAt\": \"2025-11-15T10:00:00Z\",\n        \"updatedAt\": \"2025-11-15T10:00:00Z\"\n      }\n    ],\n    \"total\": 1,\n    \"page\": 1,\n    \"limit\": 50\n  }\n}"
 								}
 							]
 						},
@@ -4644,7 +4644,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"data\": {\n    \"id\": \"booking-new-id\",\n    \"displayId\": 5,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n    \"status\": \"PENDING\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T10:00:00Z\"\n  }\n}"
+									"body": "{\n  \"data\": {\n    \"id\": \"booking-new-id\",\n    \"displayId\": 5,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"branchTimezone\": \"America/Sao_Paulo\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n    \"status\": \"PENDING\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T10:00:00Z\"\n  }\n}"
 								},
 								{
 									"name": "Conflict Response (Double Booking)",
@@ -4742,7 +4742,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"data\": {\n    \"id\": \"booking-id\",\n    \"displayId\": 1,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n    \"status\": \"CONFIRMED\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T10:00:00Z\"\n  }\n}"
+									"body": "{\n  \"data\": {\n    \"id\": \"booking-id\",\n    \"displayId\": 1,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"branchTimezone\": \"America/Sao_Paulo\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n    \"status\": \"CONFIRMED\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T10:00:00Z\"\n  }\n}"
 								}
 							]
 						},
@@ -4816,7 +4816,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"data\": {\n    \"id\": \"booking-id\",\n    \"displayId\": 1,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T16:00:00.000Z\",\n    \"status\": \"CONFIRMED\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T11:00:00Z\"\n  }\n}"
+									"body": "{\n  \"data\": {\n    \"id\": \"booking-id\",\n    \"displayId\": 1,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"branchTimezone\": \"America/Sao_Paulo\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T16:00:00.000Z\",\n    \"status\": \"CONFIRMED\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T11:00:00Z\"\n  }\n}"
 								}
 							]
 						},
@@ -4970,7 +4970,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"data\": {\n    \"id\": \"booking-new-id\",\n    \"displayId\": 5,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith (Auto-assigned)\",\n    \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n    \"status\": \"PENDING\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T10:00:00Z\"\n  }\n}"
+									"body": "{\n  \"data\": {\n    \"id\": \"booking-new-id\",\n    \"displayId\": 5,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"branchTimezone\": \"America/Sao_Paulo\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith (Auto-assigned)\",\n    \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n    \"status\": \"PENDING\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T10:00:00Z\"\n  }\n}"
 								}
 							]
 						},
@@ -5042,7 +5042,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"data\": {\n    \"bookings\": [\n      {\n        \"id\": \"booking-id\",\n        \"displayId\": 1,\n        \"userId\": \"user-id\",\n        \"userName\": \"John Doe\",\n        \"customerId\": \"customer-id\",\n        \"branchId\": \"branch-id\",\n        \"branchName\": \"Downtown Branch\",\n        \"serviceId\": \"service-id\",\n        \"serviceName\": \"Haircut\",\n        \"professionalId\": \"professional-id\",\n        \"professionalName\": \"Jane Smith\",\n        \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n        \"status\": \"CONFIRMED\",\n        \"totalPrice\": \"25.00\",\n        \"currency\": \"USD\",\n        \"createdAt\": \"2025-11-15T10:00:00Z\",\n        \"updatedAt\": \"2025-11-15T10:00:00Z\"\n      }\n    ],\n    \"total\": 1,\n    \"page\": 1,\n    \"limit\": 50\n  }\n}"
+									"body": "{\n  \"data\": {\n    \"bookings\": [\n      {\n        \"id\": \"booking-id\",\n        \"displayId\": 1,\n        \"userId\": \"user-id\",\n        \"userName\": \"John Doe\",\n        \"customerId\": \"customer-id\",\n        \"branchId\": \"branch-id\",\n        \"branchName\": \"Downtown Branch\",\n        \"branchTimezone\": \"America/Sao_Paulo\",\n        \"serviceId\": \"service-id\",\n        \"serviceName\": \"Haircut\",\n        \"professionalId\": \"professional-id\",\n        \"professionalName\": \"Jane Smith\",\n        \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n        \"status\": \"CONFIRMED\",\n        \"totalPrice\": \"25.00\",\n        \"currency\": \"USD\",\n        \"createdAt\": \"2025-11-15T10:00:00Z\",\n        \"updatedAt\": \"2025-11-15T10:00:00Z\"\n      }\n    ],\n    \"total\": 1,\n    \"page\": 1,\n    \"limit\": 50\n  }\n}"
 								}
 							]
 						},
@@ -5116,7 +5116,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"data\": {\n    \"bookings\": [\n      {\n        \"id\": \"booking-id\",\n        \"displayId\": 1,\n        \"userId\": \"user-id\",\n        \"userName\": \"John Doe\",\n        \"customerId\": \"customer-id\",\n        \"branchId\": \"branch-id\",\n        \"branchName\": \"Downtown Branch\",\n        \"serviceId\": \"service-id\",\n        \"serviceName\": \"Haircut\",\n        \"professionalId\": \"professional-id\",\n        \"professionalName\": \"Jane Smith\",\n        \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n        \"status\": \"PENDING\",\n        \"totalPrice\": \"25.00\",\n        \"currency\": \"USD\",\n        \"createdAt\": \"2025-11-15T10:00:00Z\",\n        \"updatedAt\": \"2025-11-15T10:00:00Z\"\n      }\n    ],\n    \"total\": 1,\n    \"page\": 1,\n    \"limit\": 50\n  }\n}"
+									"body": "{\n  \"data\": {\n    \"bookings\": [\n      {\n        \"id\": \"booking-id\",\n        \"displayId\": 1,\n        \"userId\": \"user-id\",\n        \"userName\": \"John Doe\",\n        \"customerId\": \"customer-id\",\n        \"branchId\": \"branch-id\",\n        \"branchName\": \"Downtown Branch\",\n        \"branchTimezone\": \"America/Sao_Paulo\",\n        \"serviceId\": \"service-id\",\n        \"serviceName\": \"Haircut\",\n        \"professionalId\": \"professional-id\",\n        \"professionalName\": \"Jane Smith\",\n        \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n        \"status\": \"PENDING\",\n        \"totalPrice\": \"25.00\",\n        \"currency\": \"USD\",\n        \"createdAt\": \"2025-11-15T10:00:00Z\",\n        \"updatedAt\": \"2025-11-15T10:00:00Z\"\n      }\n    ],\n    \"total\": 1,\n    \"page\": 1,\n    \"limit\": 50\n  }\n}"
 								}
 							]
 						},
@@ -5178,7 +5178,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"data\": {\n    \"id\": \"booking-id\",\n    \"displayId\": 1,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n    \"status\": \"CONFIRMED\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T10:00:00Z\"\n  }\n}"
+									"body": "{\n  \"data\": {\n    \"id\": \"booking-id\",\n    \"displayId\": 1,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"branchTimezone\": \"America/Sao_Paulo\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T13:00:00.000Z\",\n    \"status\": \"CONFIRMED\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T10:00:00Z\"\n  }\n}"
 								}
 							]
 						},
@@ -5256,7 +5256,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"data\": {\n    \"id\": \"booking-id\",\n    \"displayId\": 1,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T16:00:00.000Z\",\n    \"status\": \"PENDING\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T11:00:00Z\"\n  }\n}"
+									"body": "{\n  \"data\": {\n    \"id\": \"booking-id\",\n    \"displayId\": 1,\n    \"userId\": \"user-id\",\n    \"userName\": \"John Doe\",\n    \"customerId\": \"customer-id\",\n    \"branchId\": \"branch-id\",\n    \"branchName\": \"Downtown Branch\",\n    \"branchTimezone\": \"America/Sao_Paulo\",\n    \"serviceId\": \"service-id\",\n    \"serviceName\": \"Haircut\",\n    \"professionalId\": \"professional-id\",\n    \"professionalName\": \"Jane Smith\",\n    \"scheduledAt\": \"2026-12-02T16:00:00.000Z\",\n    \"status\": \"PENDING\",\n    \"totalPrice\": \"25.00\",\n    \"currency\": \"USD\",\n    \"createdAt\": \"2025-11-15T10:00:00Z\",\n    \"updatedAt\": \"2025-11-15T11:00:00Z\"\n  }\n}"
 								}
 							]
 						},
@@ -5282,7 +5282,7 @@
 										"{{bookingId}}"
 									]
 								},
-								"description": "Cancels a booking within the customer context (sets status to CANCELLED)."
+								"description": "Cancels the signed-in client's future PENDING or CONFIRMED booking. 204 on success, 404 when the booking is missing or belongs to someone else, 409 when it is not cancellable. Admin DELETE /bookings/:id is unchanged."
 							},
 							"response": [
 								{
@@ -5546,7 +5546,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\\n  \\\"data\\\": {\\n    \\\"id\\\": \\\"booking-id\\\",\\n    \\\"displayId\\\": 1,\\n    \\\"userId\\\": \\\"user-id\\\",\\n    \\\"userName\\\": \\\"John Doe\\\",\\n    \\\"customerId\\\": \\\"customer-id\\\",\\n    \\\"branchId\\\": \\\"branch-id\\\",\\n    \\\"branchName\\\": \\\"Downtown Branch\\\",\\n    \\\"serviceId\\\": \\\"service-id\\\",\\n    \\\"serviceName\\\": \\\"Haircut\\\",\\n    \\\"professionalId\\\": \\\"professional-id\\\",\\n    \\\"professionalName\\\": \\\"Jane Smith\\\",\\n    \\\"scheduledAt\\\": \\\"2026-12-02T13:00:00.000Z\\\",\\n    \\\"status\\\": \\\"PENDING\\\",\\n    \\\"totalPrice\\\": \\\"25.00\\\",\\n    \\\"currency\\\": \\\"USD\\\",\\n    \\\"createdAt\\\": \\\"2025-11-15T10:00:00Z\\\",\\n    \\\"updatedAt\\\": \\\"2025-11-15T10:00:00Z\\\"\\n  }\\n}"
+									"body": "{\\n  \\\"data\\\": {\\n    \\\"id\\\": \\\"booking-id\\\",\\n    \\\"displayId\\\": 1,\\n    \\\"userId\\\": \\\"user-id\\\",\\n    \\\"userName\\\": \\\"John Doe\\\",\\n    \\\"customerId\\\": \\\"customer-id\\\",\\n    \\\"branchId\\\": \\\"branch-id\\\",\\n    \\\"branchName\\\": \\\"Downtown Branch\\\",\\n    \\\"branchTimezone\\\": \\\"America/Sao_Paulo\\\",\\n    \\\"serviceId\\\": \\\"service-id\\\",\\n    \\\"serviceName\\\": \\\"Haircut\\\",\\n    \\\"professionalId\\\": \\\"professional-id\\\",\\n    \\\"professionalName\\\": \\\"Jane Smith\\\",\\n    \\\"scheduledAt\\\": \\\"2026-12-02T13:00:00.000Z\\\",\\n    \\\"status\\\": \\\"PENDING\\\",\\n    \\\"totalPrice\\\": \\\"25.00\\\",\\n    \\\"currency\\\": \\\"USD\\\",\\n    \\\"createdAt\\\": \\\"2025-11-15T10:00:00Z\\\",\\n    \\\"updatedAt\\\": \\\"2025-11-15T10:00:00Z\\\"\\n  }\\n}"
 								},
 								{
 									"name": "Not Found (Invalid Token)",
@@ -5662,7 +5662,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\\n  \\\"data\\\": {\\n    \\\"id\\\": \\\"booking-id\\\",\\n    \\\"displayId\\\": 1,\\n    \\\"userId\\\": \\\"user-id\\\",\\n    \\\"userName\\\": \\\"John Doe\\\",\\n    \\\"customerId\\\": \\\"customer-id\\\",\\n    \\\"branchId\\\": \\\"branch-id\\\",\\n    \\\"branchName\\\": \\\"Downtown Branch\\\",\\n    \\\"serviceId\\\": \\\"service-id\\\",\\n    \\\"serviceName\\\": \\\"Haircut\\\",\\n    \\\"professionalId\\\": \\\"professional-id\\\",\\n    \\\"professionalName\\\": \\\"Jane Smith\\\",\\n    \\\"scheduledAt\\\": \\\"2026-12-02T13:00:00.000Z\\\",\\n    \\\"status\\\": \\\"CONFIRMED\\\",\\n    \\\"totalPrice\\\": \\\"25.00\\\",\\n    \\\"currency\\\": \\\"USD\\\",\\n    \\\"createdAt\\\": \\\"2025-11-15T10:00:00Z\\\",\\n    \\\"updatedAt\\\": \\\"2025-11-15T10:05:00Z\\\"\\n  }\\n}"
+									"body": "{\\n  \\\"data\\\": {\\n    \\\"id\\\": \\\"booking-id\\\",\\n    \\\"displayId\\\": 1,\\n    \\\"userId\\\": \\\"user-id\\\",\\n    \\\"userName\\\": \\\"John Doe\\\",\\n    \\\"customerId\\\": \\\"customer-id\\\",\\n    \\\"branchId\\\": \\\"branch-id\\\",\\n    \\\"branchName\\\": \\\"Downtown Branch\\\",\\n    \\\"branchTimezone\\\": \\\"America/Sao_Paulo\\\",\\n    \\\"serviceId\\\": \\\"service-id\\\",\\n    \\\"serviceName\\\": \\\"Haircut\\\",\\n    \\\"professionalId\\\": \\\"professional-id\\\",\\n    \\\"professionalName\\\": \\\"Jane Smith\\\",\\n    \\\"scheduledAt\\\": \\\"2026-12-02T13:00:00.000Z\\\",\\n    \\\"status\\\": \\\"CONFIRMED\\\",\\n    \\\"totalPrice\\\": \\\"25.00\\\",\\n    \\\"currency\\\": \\\"USD\\\",\\n    \\\"createdAt\\\": \\\"2025-11-15T10:00:00Z\\\",\\n    \\\"updatedAt\\\": \\\"2025-11-15T10:05:00Z\\\"\\n  }\\n}"
 								},
 								{
 									"name": "Conflict (Already Confirmed)",
@@ -5768,7 +5768,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\\n  \\\"data\\\": {\\n    \\\"id\\\": \\\"booking-id\\\",\\n    \\\"displayId\\\": 1,\\n    \\\"userId\\\": \\\"user-id\\\",\\n    \\\"userName\\\": \\\"John Doe\\\",\\n    \\\"customerId\\\": \\\"customer-id\\\",\\n    \\\"branchId\\\": \\\"branch-id\\\",\\n    \\\"branchName\\\": \\\"Downtown Branch\\\",\\n    \\\"serviceId\\\": \\\"service-id\\\",\\n    \\\"serviceName\\\": \\\"Haircut\\\",\\n    \\\"professionalId\\\": \\\"professional-id\\\",\\n    \\\"professionalName\\\": \\\"Jane Smith\\\",\\n    \\\"scheduledAt\\\": \\\"2026-12-02T13:00:00.000Z\\\",\\n    \\\"status\\\": \\\"CANCELLED\\\",\\n    \\\"totalPrice\\\": \\\"25.00\\\",\\n    \\\"currency\\\": \\\"USD\\\",\\n    \\\"createdAt\\\": \\\"2025-11-15T10:00:00Z\\\",\\n    \\\"updatedAt\\\": \\\"2025-11-15T10:05:00Z\\\"\\n  }\\n}"
+									"body": "{\\n  \\\"data\\\": {\\n    \\\"id\\\": \\\"booking-id\\\",\\n    \\\"displayId\\\": 1,\\n    \\\"userId\\\": \\\"user-id\\\",\\n    \\\"userName\\\": \\\"John Doe\\\",\\n    \\\"customerId\\\": \\\"customer-id\\\",\\n    \\\"branchId\\\": \\\"branch-id\\\",\\n    \\\"branchName\\\": \\\"Downtown Branch\\\",\\n    \\\"branchTimezone\\\": \\\"America/Sao_Paulo\\\",\\n    \\\"serviceId\\\": \\\"service-id\\\",\\n    \\\"serviceName\\\": \\\"Haircut\\\",\\n    \\\"professionalId\\\": \\\"professional-id\\\",\\n    \\\"professionalName\\\": \\\"Jane Smith\\\",\\n    \\\"scheduledAt\\\": \\\"2026-12-02T13:00:00.000Z\\\",\\n    \\\"status\\\": \\\"CANCELLED\\\",\\n    \\\"totalPrice\\\": \\\"25.00\\\",\\n    \\\"currency\\\": \\\"USD\\\",\\n    \\\"createdAt\\\": \\\"2025-11-15T10:00:00Z\\\",\\n    \\\"updatedAt\\\": \\\"2025-11-15T10:05:00Z\\\"\\n  }\\n}"
 								}
 							]
 						}

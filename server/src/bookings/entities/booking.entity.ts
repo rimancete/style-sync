@@ -31,6 +31,7 @@ export class BookingEntity {
       customerId: booking.customerId,
       branchId: booking.branchId,
       branchName: booking.branch.name,
+      branchTimezone: booking.branch.timezone,
       serviceId: booking.serviceId,
       serviceName: booking.service.name,
       professionalId: booking.professionalId,

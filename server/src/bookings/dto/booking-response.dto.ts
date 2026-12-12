@@ -45,6 +45,12 @@ export class BookingResponseDto {
   branchName: string;
 
   @ApiProperty({
+    description: 'Branch IANA timezone used to display scheduledAt',
+    example: 'America/Sao_Paulo',
+  })
+  branchTimezone: string;
+
+  @ApiProperty({
     description: 'Service ID',
     example: 'clg2a5d9i0003gtkb',
   })

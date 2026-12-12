@@ -1,6 +1,6 @@
 <!-- spec-kit: domain -->
 <!-- version: 1.2 -->
-<!-- last-updated: 2026-11-14 -->
+<!-- last-updated: 2026-12-12 -->
 <!-- updated-by: agent -->
 
 # Domain
@@ -201,7 +201,7 @@ addressFormat: Json ← JSON schema for address validation per country
 5. **Pricing required**: A booking cannot be created if `ServicePricing` for the service+branch combination does not exist.
 6. **Cross-customer validation**: All entities in a booking (branch, service, professional) must belong to the same Customer.
 7. **Soft delete cascade**: Deleting a Branch soft-deletes it; dependent pricing and schedules remain for historical bookings but are excluded from future queries.
-8. **Cancellation**: Currently sets `status: CANCELLED`. No full cancellation policy implemented yet.
+8. **Cancellation**: Salon `DELETE /api/salon/:slug/bookings/:id` cancels only the signed-in user's future `PENDING` or `CONFIRMED` booking (`404` when it is missing or belongs to someone else, `409` otherwise). Admin `DELETE /api/bookings/:id` still cancels without those checks.
 9. **Operating hours**: Availability slots are derived from `BranchSchedule` and `ProfessionalSchedule` in the database, in 30-minute intervals. There is no hardcoded 09:00–18:00 window.
 10. **Reserved slugs**: `admin`, `api`, `health`, `auth`, `docs`, `swagger`, `about`, `pricing`, `contact`, `terms`, `privacy`, `login`, `register`, `salon` cannot be used as `urlSlug`.
 11. **Login entry by audience**: `POST /api/auth/login` accepts ADMIN and STAFF only. A CLIENT signs in through `POST /api/salon/:slug/auth/login` and must have a `UserCustomer` link to that salon; that salon becomes the session default. Role stays global on `User`.

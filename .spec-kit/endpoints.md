@@ -1,6 +1,6 @@
 <!-- spec-kit: endpoints -->
 <!-- version: 1.2 -->
-<!-- last-updated: 2026-11-14 -->
+<!-- last-updated: 2026-12-12 -->
 <!-- updated-by: agent -->
 
 # Endpoints
@@ -149,8 +149,8 @@ BrandingPalette = {
 | POST | `/api/salon/:slug/bookings` | CLIENT | Create booking (→ PENDING + confirmationToken) |
 | GET | `/api/salon/:slug/bookings/:id` | JWT | Get booking |
 | PATCH | `/api/salon/:slug/bookings/:id` | ADMIN | Update booking |
-| DELETE | `/api/salon/:slug/bookings/:id` | CLIENT/ADMIN | Cancel booking |
-| GET | `/api/salon/:slug/bookings/my` | CLIENT | User's own bookings |
+| DELETE | `/api/salon/:slug/bookings/:id` | CLIENT | Cancel the caller's future PENDING or CONFIRMED booking. 204, 404 if it is missing or belongs to someone else, 409 if it is not cancellable. Admin `DELETE /api/bookings/:id` is unchanged |
+| GET | `/api/salon/:slug/bookings/my` | CLIENT | User's own bookings. Each row includes IANA `branchTimezone` |
 | POST | `/api/salon/:slug/bookings/confirm` | PUBLIC | Confirm booking by token (→ CONFIRMED) |
 | DELETE | `/api/salon/:slug/bookings/cancel/:token` | PUBLIC | Cancel booking by token |
 | GET | `/api/salon/:slug/bookings/token/:token` | PUBLIC | Get booking details by confirmation token |
