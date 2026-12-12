@@ -29,6 +29,7 @@ import { Route as AuthenticatedAdminClubRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAdminBookingsRouteImport } from './routes/_authenticated/admin/bookings'
 import { Route as SalonSlugClientIndexRouteImport } from './routes/salon/$slug/_client/index'
 import { Route as SalonSlugClientUserIndexRouteImport } from './routes/salon/$slug/_client/user/index'
+import { Route as SalonSlugClientBookingsIndexRouteImport } from './routes/salon/$slug/_client/bookings/index'
 import { Route as SalonSlugClientUserProfileRouteImport } from './routes/salon/$slug/_client/user/profile'
 
 const PublicRoute = PublicRouteImport.update({
@@ -132,6 +133,12 @@ const SalonSlugClientUserIndexRoute =
     path: '/user/',
     getParentRoute: () => SalonSlugClientRoute,
   } as any)
+const SalonSlugClientBookingsIndexRoute =
+  SalonSlugClientBookingsIndexRouteImport.update({
+    id: '/bookings/',
+    path: '/bookings/',
+    getParentRoute: () => SalonSlugClientRoute,
+  } as any)
 const SalonSlugClientUserProfileRoute =
   SalonSlugClientUserProfileRouteImport.update({
     id: '/user/profile',
@@ -157,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/salon/$slug/': typeof SalonSlugClientIndexRoute
   '/salon/$slug/user/profile': typeof SalonSlugClientUserProfileRoute
+  '/salon/$slug/bookings/': typeof SalonSlugClientBookingsIndexRoute
   '/salon/$slug/user/': typeof SalonSlugClientUserIndexRoute
 }
 export interface FileRoutesByTo {
@@ -174,6 +182,7 @@ export interface FileRoutesByTo {
   '/salon/$slug/register': typeof SalonSlugRegisterRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/salon/$slug/user/profile': typeof SalonSlugClientUserProfileRoute
+  '/salon/$slug/bookings': typeof SalonSlugClientBookingsIndexRoute
   '/salon/$slug/user': typeof SalonSlugClientUserIndexRoute
 }
 export interface FileRoutesById {
@@ -198,6 +207,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/salon/$slug/_client/': typeof SalonSlugClientIndexRoute
   '/salon/$slug/_client/user/profile': typeof SalonSlugClientUserProfileRoute
+  '/salon/$slug/_client/bookings/': typeof SalonSlugClientBookingsIndexRoute
   '/salon/$slug/_client/user/': typeof SalonSlugClientUserIndexRoute
 }
 export interface FileRouteTypes {
@@ -220,6 +230,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/salon/$slug/'
     | '/salon/$slug/user/profile'
+    | '/salon/$slug/bookings/'
     | '/salon/$slug/user/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '/salon/$slug/register'
     | '/admin'
     | '/salon/$slug/user/profile'
+    | '/salon/$slug/bookings'
     | '/salon/$slug/user'
   id:
     | '__root__'
@@ -260,6 +272,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/salon/$slug/_client/'
     | '/salon/$slug/_client/user/profile'
+    | '/salon/$slug/_client/bookings/'
     | '/salon/$slug/_client/user/'
   fileRoutesById: FileRoutesById
 }
@@ -413,6 +426,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonSlugClientUserIndexRouteImport
       parentRoute: typeof SalonSlugClientRoute
     }
+    '/salon/$slug/_client/bookings/': {
+      id: '/salon/$slug/_client/bookings/'
+      path: '/bookings'
+      fullPath: '/salon/$slug/bookings/'
+      preLoaderRoute: typeof SalonSlugClientBookingsIndexRouteImport
+      parentRoute: typeof SalonSlugClientRoute
+    }
     '/salon/$slug/_client/user/profile': {
       id: '/salon/$slug/_client/user/profile'
       path: '/user/profile'
@@ -487,12 +507,14 @@ const PublicRouteWithChildren =
 interface SalonSlugClientRouteChildren {
   SalonSlugClientIndexRoute: typeof SalonSlugClientIndexRoute
   SalonSlugClientUserProfileRoute: typeof SalonSlugClientUserProfileRoute
+  SalonSlugClientBookingsIndexRoute: typeof SalonSlugClientBookingsIndexRoute
   SalonSlugClientUserIndexRoute: typeof SalonSlugClientUserIndexRoute
 }
 
 const SalonSlugClientRouteChildren: SalonSlugClientRouteChildren = {
   SalonSlugClientIndexRoute: SalonSlugClientIndexRoute,
   SalonSlugClientUserProfileRoute: SalonSlugClientUserProfileRoute,
+  SalonSlugClientBookingsIndexRoute: SalonSlugClientBookingsIndexRoute,
   SalonSlugClientUserIndexRoute: SalonSlugClientUserIndexRoute,
 }
 

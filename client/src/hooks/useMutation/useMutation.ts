@@ -16,8 +16,10 @@ type MutationPassthroughOptions<TData, TVariables> = Omit<
   'mutationFn'
 >;
 
+type MutationEndpoint<TVariables> = string | ((variables: TVariables) => string);
+
 type UseMutationParams<TData, TVariables> = {
-  endpoint: string;
+  endpoint: MutationEndpoint<TVariables>;
   method?: HttpMethod;
   headers?: Record<string, string>;
   invalidateQueries?: QueryKey[];
@@ -43,7 +45,13 @@ export function useMutation<TData = unknown, TVariables = unknown>({
   return useTanstackMutation<TData, APIError, TVariables>({
     ...mutationOptions,
     mutationFn: async (variables: TVariables) => {
-      const response = await request({ endpoint, method, headers, body: variables });
+      const response = await request({
+        endpoint: resolveEndpoint(endpoint, variables),
+        method,
+        headers,
+        // DELETE carries the id in the path. A JSON body would not match the contract.
+        body: method === 'DELETE' ? undefined : variables,
+      });
       return errorTreatment<TData>({ response });
     },
     onSuccess: async (data, variables, onMutateResult, context) => {
@@ -71,6 +79,13 @@ export function useMutation<TData = unknown, TVariables = unknown>({
       return mutationOptions?.onError?.(error, variables, onMutateResult, context);
     },
   });
+}
+
+function resolveEndpoint<TVariables>(
+  endpoint: MutationEndpoint<TVariables>,
+  variables: TVariables
+): string {
+  return typeof endpoint === 'function' ? endpoint(variables) : endpoint;
 }
 
 function toScopedKeys(keys: QueryKey[] | undefined, customerId: string | null): QueryKey[] {

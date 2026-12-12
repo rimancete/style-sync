@@ -3,7 +3,7 @@ import { useGetBranches } from './branches';
 import { customerBrandingQueryOptions, useGetMyCustomers } from './customers';
 import { useGetServices } from './services';
 import { useGetProfessionals } from './professionals';
-import { useCreateBooking } from './bookings';
+import { useCancelBooking, useCreateBooking, useGetMyBookings } from './bookings';
 
 export const api = {
   auth: {
@@ -25,5 +25,7 @@ export const api = {
   },
   bookings: {
     create: useCreateBooking,
+    mine: useGetMyBookings,
+    cancel: useCancelBooking,
   },
 };

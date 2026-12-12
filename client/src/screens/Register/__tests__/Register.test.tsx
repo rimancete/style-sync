@@ -95,7 +95,7 @@ describe('Register screen', () => {
     await renderApp(REGISTER_PATH);
     await submitRegister({ phone: '2025550123' });
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your bookings' })).toBeInTheDocument();
     expect(url).toBe(`${API_ORIGIN}/api/salon/acme/auth/register`);
     expect(body).toEqual({
       name: 'Ada Lovelace',
@@ -133,7 +133,7 @@ describe('Register screen', () => {
 
     await submitRegister();
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your bookings' })).toBeInTheDocument();
     expect(body?.phone).toBe('(202) 555-0123');
   });
 
@@ -225,7 +225,7 @@ describe('Register screen', () => {
     await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: /create account/i }));
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your bookings' })).toBeInTheDocument();
     expect(body?.password).toBe(VALID_PASSWORD);
   });
 
@@ -250,7 +250,7 @@ describe('Register screen', () => {
     await renderApp(REGISTER_PATH);
     await submitRegister();
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your bookings' })).toBeInTheDocument();
     expect(body).not.toHaveProperty('phone');
     expect(body).not.toHaveProperty('confirmLink');
   });
@@ -371,7 +371,7 @@ describe('Register screen', () => {
     expect(await screen.findByRole('alertdialog')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Link account' }));
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your bookings' })).toBeInTheDocument();
     expect(bodies).toHaveLength(2);
     expect(bodies[1]?.confirmLink).toBe(true);
     expect(useAuthStore.getState().role).toBe('CLIENT');
@@ -421,6 +421,6 @@ describe('Register screen', () => {
 
     await renderApp(REGISTER_PATH);
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your bookings' })).toBeInTheDocument();
   });
 });

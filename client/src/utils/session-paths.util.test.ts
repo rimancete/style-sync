@@ -38,7 +38,7 @@ describe('getLoginPath', () => {
 
 describe('getHomePath', () => {
   it('lands a CLIENT on the active salon home', () => {
-    expect(getHomePath(CLIENT_IN_ACME)).toBe('/salon/acme');
+    expect(getHomePath(CLIENT_IN_ACME)).toBe('/salon/acme/bookings');
   });
 
   it('lands an ADMIN with a company on the admin area', () => {
@@ -57,9 +57,13 @@ describe('resolvePostLoginPath', () => {
   });
 
   it('ignores a CLIENT redirect into another salon or the admin area', () => {
-    expect(resolvePostLoginPath(CLIENT_IN_ACME, '/salon/elite-beauty/user')).toBe('/salon/acme');
-    expect(resolvePostLoginPath(CLIENT_IN_ACME, '/salon/acme-fake/user')).toBe('/salon/acme');
-    expect(resolvePostLoginPath(CLIENT_IN_ACME, '/admin')).toBe('/salon/acme');
+    expect(resolvePostLoginPath(CLIENT_IN_ACME, '/salon/elite-beauty/user')).toBe(
+      '/salon/acme/bookings'
+    );
+    expect(resolvePostLoginPath(CLIENT_IN_ACME, '/salon/acme-fake/user')).toBe(
+      '/salon/acme/bookings'
+    );
+    expect(resolvePostLoginPath(CLIENT_IN_ACME, '/admin')).toBe('/salon/acme/bookings');
   });
 
   it('honors an ADMIN redirect inside the admin area only', () => {
@@ -74,7 +78,9 @@ describe('resolvePostLoginPath', () => {
   });
 
   it('rejects unsafe redirects', () => {
-    expect(resolvePostLoginPath(CLIENT_IN_ACME, 'https://evil.example')).toBe('/salon/acme');
+    expect(resolvePostLoginPath(CLIENT_IN_ACME, 'https://evil.example')).toBe(
+      '/salon/acme/bookings'
+    );
   });
 });
 
