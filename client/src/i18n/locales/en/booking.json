@@ -1,0 +1,31 @@
+{
+  "title": "Your bookings",
+  "subtitle": "Confirmed and pending appointments on your account.",
+  "searchLabel": "Search bookings",
+  "searchPlaceholder": "Search...",
+  "statusLabel": "Status",
+  "status": {
+    "all": "All",
+    "PENDING": "Pending",
+    "CONFIRMED": "Confirmed",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled"
+  },
+  "anyProfessional": "any professional",
+  "empty": "No bookings",
+  "noResults": "No results for these filters",
+  "listLabel": "Bookings",
+  "loading": "Loading bookings...",
+  "cancelNamed": "Cancel {{service}}",
+  "cancelled": "Booking cancelled",
+  "cancelDialog": {
+    "title": "Cancel this booking?",
+    "description": "This appointment will be cancelled.",
+    "confirm": "Cancel booking",
+    "dismiss": "Keep booking"
+  },
+  "errors": {
+    "notFound": "This booking is no longer available.",
+    "cannotCancel": "This booking can no longer be cancelled."
+  }
+}

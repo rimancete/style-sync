@@ -31,7 +31,9 @@ export function getLoginPath({
 /** The landing page of a signed-in user. */
 export function getHomePath(session: SessionRouting): string {
   if (session.role === 'CLIENT') {
-    return session.activeCustomerSlug ? salonPath(session.activeCustomerSlug) : NEUTRAL_LOGIN_PATH;
+    return session.activeCustomerSlug
+      ? salonPath(session.activeCustomerSlug, '/bookings')
+      : NEUTRAL_LOGIN_PATH;
   }
 
   if (session.role === 'ADMIN' || session.role === 'STAFF') {

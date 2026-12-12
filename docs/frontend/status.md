@@ -32,7 +32,7 @@ This document tracks the progress of the frontend implementation.
 - [x] Registration Screen (Issue #15)
   - [x] `/salon/:slug/register` with the login card shell and a register-specific banner
   - [x] RHF + Zod, inline alert, 428 link dialog
-- [ ] Home Page
+- [x] Home Page (Issue #25: `/salon/:slug/bookings`)
 - [ ] Booking Flow
   - [ ] Branch Selection
   - [ ] Service Selection
@@ -40,7 +40,7 @@ This document tracks the progress of the frontend implementation.
   - [ ] Date/Time Picker
   - [ ] Confirmation
 - [ ] User Profile
-- [ ] Booking History
+- [x] Booking History (Issue #25: list, filter, and cancel on the client home)
 
 ## 4. API Integration
 - [x] Transport (`request` + `errorTreatment`) and session foundation (Issue #11)
@@ -51,9 +51,10 @@ This document tracks the progress of the frontend implementation.
 - [ ] Branches (List/Get)
 - [ ] Services (List/Get)
 - [ ] Professionals (List/Get)
-- [ ] Bookings (List/Create)
+- [x] Bookings (List/Cancel on `GET`/`DELETE /api/salon/:slug/bookings/my` and `/:id`, Issue #25)
+- [ ] Bookings (Create)
 - [x] Theme (salon branding via `GET /api/customers/branding/:slug`, Issue #19)
 
 ## 5. Current Focus
 
-Sequencing of upcoming work is in [`docs/roadmap.md`](../roadmap.md). Current slice: [#19](https://github.com/rimancete/style-sync/issues/19) Tenant context & branding on branch `19-tenant-context-branding` (PR [#20](https://github.com/rimancete/style-sync/pull/20)). Smooth tests signed off and the playbook was removed. Acme uses gold/cream branding, Elite stays pink, the design-system cyan stays on `/login` and the admin shell.
+Sequencing of upcoming work is in [`docs/roadmap.md`](../roadmap.md). Current slice: [#25](https://github.com/rimancete/style-sync/issues/25) Client bookings home on branch `25-client-bookings-home`. `/salon/:slug` redirects to `/salon/:slug/bookings`. The list filters by status and search, shows the branch timezone, and cancels only a future pending or confirmed booking owned by the signed-in client.

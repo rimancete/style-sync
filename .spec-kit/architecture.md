@@ -1,6 +1,6 @@
 <!-- spec-kit: architecture -->
 <!-- version: 1.2 -->
-<!-- last-updated: 2026-11-14 -->
+<!-- last-updated: 2026-12-12 -->
 <!-- updated-by: agent -->
 
 # Architecture
@@ -148,6 +148,8 @@ api.customers.brandingQueryOptions // public branding for loaders
 api.branches.list    // useGetBranches query
 api.services.list    // useGetServices query
 api.professionals.list // useGetProfessionals query
+api.bookings.mine    // useGetMyBookings query
+api.bookings.cancel  // useCancelBooking mutation
 api.bookings.create  // useCreateBooking mutation
 ```
 

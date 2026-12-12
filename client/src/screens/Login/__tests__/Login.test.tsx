@@ -135,7 +135,7 @@ describe('Login screen', () => {
 
     await renderApp('/login');
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your bookings' })).toBeInTheDocument();
   });
 
   it('sends an authenticated CLIENT away from /admin/bookings to the user home', async () => {
@@ -145,7 +145,7 @@ describe('Login screen', () => {
 
     await renderApp('/admin/bookings');
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your bookings' })).toBeInTheDocument();
     expect(screen.queryByText('Coming soon')).not.toBeInTheDocument();
   });
 

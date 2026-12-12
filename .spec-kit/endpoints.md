@@ -172,8 +172,9 @@ BrandingPalette = {
 | `/admin/profile` | `screens/Admin/Profile/Profile.tsx` | JWT + ADMIN/STAFF | Admin profile |
 | `/salon/$slug/login` | `screens/Login/Login.tsx` | none | CLIENT salon login + branding |
 | `/salon/$slug/register` | `screens/Register/Register.tsx` | none | CLIENT salon registration |
-| `/salon/$slug` | `screens/User/Home/Home.tsx` | JWT + CLIENT + link | Client home (salon theme) |
-| `/salon/$slug/user` | `screens/User/Home/Home.tsx` | JWT + CLIENT + link | Client bookings placeholder |
+| `/salon/$slug` | redirect | JWT + CLIENT + link | Redirects to `/salon/$slug/bookings` |
+| `/salon/$slug/bookings` | `screens/User/Home/Home.tsx` | JWT + CLIENT + link | Client bookings (salon theme) |
+| `/salon/$slug/user` | redirect | JWT + CLIENT + link | Redirects to `/salon/$slug/user/profile` |
 | `/salon/$slug/user/profile` | `screens/User/Profile/Profile.tsx` | JWT + CLIENT + link | Client profile |
 | `/user`, `/user/profile` | redirects | — | Legacy paths → active salon |
 

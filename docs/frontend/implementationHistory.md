@@ -62,4 +62,11 @@ A chronological log of significant implementation milestones for the StyleSync f
 - **Shells**: sidebar + header + `max-w-[1280px]` card container, tokens only. Salon switcher (CLIENT, 2+ links) replaces the slug in the URL. Company switcher (ADMIN/STAFF) updates the active id and invalidates scoped queries.
 - **Tests**: Login/Register screens use `test/renderApp.tsx`. `tenant-routes.test.tsx` covers not-found, unlinked redirect, salon switch, company picker, and post-login return URLs. Manual playbook signed off and removed.
 
+## 2026-12-12: Client bookings home (Issue #25)
+
+- **Routes**: `/salon/:slug` redirects to `/salon/:slug/bookings`. `/salon/:slug/user` redirects to the profile. `getHomePath` for a CLIENT is `/salon/:slug/bookings`. `ClientShell` keeps Home (exact match) and Profile; the Bookings nav item is gone until the create flow.
+- **List**: `DataList` is a headless TanStack Table (search, status filter, sort). Cards follow the design-system home block with theme tokens. The next future pending or confirmed card is highlighted. Date and time use `branchTimezone` on a 24-hour clock. A null professional reads as "any professional".
+- **Cancel**: the action is only on a future pending or confirmed booking. Success closes the dialog, toasts, and reloads. `404` and `409` stay in the dialog with a translated message and reload the list. The salon DELETE checks the owner, status, and time; admin DELETE does not.
+- **API**: `useMutation` accepts an endpoint function, and DELETE does not send the variables as a body. `branchTimezone` is additive on the booking response.
+
 

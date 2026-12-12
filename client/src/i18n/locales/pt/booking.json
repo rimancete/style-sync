@@ -1,0 +1,31 @@
+{
+  "title": "Seus agendamentos",
+  "subtitle": "Horários confirmados e pendentes da sua conta.",
+  "searchLabel": "Buscar agendamentos",
+  "searchPlaceholder": "Buscar...",
+  "statusLabel": "Status",
+  "status": {
+    "all": "Todos",
+    "PENDING": "Pendente",
+    "CONFIRMED": "Confirmado",
+    "COMPLETED": "Concluído",
+    "CANCELLED": "Cancelado"
+  },
+  "anyProfessional": "qualquer profissional",
+  "empty": "Nenhum agendamento",
+  "noResults": "Nenhum resultado para os filtros",
+  "listLabel": "Agendamentos",
+  "loading": "Carregando agendamentos...",
+  "cancelNamed": "Cancelar {{service}}",
+  "cancelled": "Agendamento cancelado",
+  "cancelDialog": {
+    "title": "Cancelar este agendamento?",
+    "description": "Este horário será cancelado.",
+    "confirm": "Cancelar agendamento",
+    "dismiss": "Manter agendamento"
+  },
+  "errors": {
+    "notFound": "Este agendamento não está mais disponível.",
+    "cannotCancel": "Este agendamento não pode mais ser cancelado."
+  }
+}

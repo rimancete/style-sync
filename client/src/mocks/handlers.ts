@@ -208,4 +208,14 @@ export const handlers = [
       data: booking,
     });
   }),
+
+  http.get(`${baseUrl}/api/salon/:slug/bookings/my`, () => {
+    return HttpResponse.json({
+      data: { bookings: [], total: 0, page: 1, limit: 500 },
+    });
+  }),
+
+  http.delete(`${baseUrl}/api/salon/:slug/bookings/:id`, () => {
+    return new HttpResponse(null, { status: 204 });
+  }),
 ];

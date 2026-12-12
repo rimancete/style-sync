@@ -7,8 +7,10 @@ import { getI18nStorageKey } from '~/utils/env';
 // Import translations
 import enCommon from './locales/en/common.json';
 import enAuth from './locales/en/auth.json';
+import enBooking from './locales/en/booking.json';
 import ptCommon from './locales/pt/common.json';
 import ptAuth from './locales/pt/auth.json';
+import ptBooking from './locales/pt/booking.json';
 
 i18n
   .use(LanguageDetector)
@@ -18,10 +20,12 @@ i18n
       en: {
         common: enCommon,
         auth: enAuth,
+        booking: enBooking,
       },
       pt: {
         common: ptCommon,
         auth: ptAuth,
+        booking: ptBooking,
       },
     },
     fallbackLng: 'en',

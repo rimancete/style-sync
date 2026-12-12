@@ -90,6 +90,16 @@ function scheduleRemoval(toastId: string): void {
 
 type ToastInput = Omit<ToasterToast, 'id'>;
 
+/** Drops queued toasts. Tests call this so a leftover toast does not keep `role="status"`. */
+export function clearToasts(): void {
+  for (const timeout of removeTimeouts.values()) {
+    clearTimeout(timeout);
+  }
+
+  removeTimeouts.clear();
+  dispatch({ type: 'REMOVE_TOAST' });
+}
+
 export function toast(props: ToastInput) {
   const id = generateId();
 

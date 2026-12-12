@@ -29,15 +29,9 @@ export function ClientShell({ salon, children }: ClientShellProps) {
 
   const navItems: NavItem[] = [
     {
-      href: salonPath(salon.urlSlug),
+      href: salonPath(salon.urlSlug, '/bookings'),
       label: t('navigation.home'),
       icon: 'LayoutGrid',
-      exact: true,
-    },
-    {
-      href: salonPath(salon.urlSlug, '/user'),
-      label: t('navigation.bookings'),
-      icon: 'Calendar',
       exact: true,
     },
     {

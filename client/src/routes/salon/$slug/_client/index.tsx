@@ -1,7 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { UserHomeScreen } from '~/screens/User/Home';
+import { throwRedirect } from '~/utils/route-guards';
+import { salonPath } from '~/utils/session-paths.util';
 
 export const Route = createFileRoute('/salon/$slug/_client/')({
-  component: UserHomeScreen,
+  beforeLoad: ({ params }) => {
+    throwRedirect(salonPath(params.slug, '/bookings'));
+  },
 });

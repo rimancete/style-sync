@@ -79,7 +79,7 @@ describe('Tenant routes', () => {
     await renderApp('/salon/acme/login');
     await submitLogin('client@test.com');
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your bookings' })).toBeInTheDocument();
     expect(useAuthStore.getState().activeCustomerSlug).toBe('acme');
     expect(screen.queryByLabelText('Switch salon')).not.toBeInTheDocument();
   });
@@ -128,7 +128,7 @@ describe('Tenant routes', () => {
     await user.click(screen.getByLabelText('Switch salon'));
     await user.click(await screen.findByRole('option', { name: 'Elite Beauty Salon' }));
 
-    expect(router.state.location.pathname).toBe('/salon/elite-beauty/user');
+    expect(router.state.location.pathname).toBe('/salon/elite-beauty/user/profile');
     expect(useAuthStore.getState().activeCustomerSlug).toBe('elite-beauty');
   });
 
@@ -143,8 +143,8 @@ describe('Tenant routes', () => {
 
     const { router } = await renderApp('/salon/elite-beauty/user');
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe('/salon/acme/user');
+    expect(await screen.findByRole('heading', { name: 'Profile' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/salon/acme/user/profile');
   });
 
   it('sends a logged-out visitor from a protected salon route to salon login', async () => {
@@ -155,11 +155,12 @@ describe('Tenant routes', () => {
   });
 
   it('returns that visitor to the original salon route after login', async () => {
-    await renderApp('/salon/acme/user');
+    const { router } = await renderApp('/salon/acme/user');
     await submitLogin('client@test.com');
 
-    expect(await screen.findByRole('heading', { name: 'My Bookings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Profile' })).toBeInTheDocument();
     expect(useAuthStore.getState().isAuthenticated).toBe(true);
+    expect(router.state.location.pathname).toBe('/salon/acme/user/profile');
   });
 
   it('redirects a CLIENT from / and /user to the active salon', async () => {
@@ -172,11 +173,11 @@ describe('Tenant routes', () => {
     );
 
     const home = await renderApp('/');
-    expect(home.router.state.location.pathname).toBe('/salon/acme');
+    expect(home.router.state.location.pathname).toBe('/salon/acme/bookings');
     home.unmount();
 
     const user = await renderApp('/user');
-    expect(user.router.state.location.pathname).toBe('/salon/acme/user');
+    expect(user.router.state.location.pathname).toBe('/salon/acme/user/profile');
   });
 
   it('lets an ADMIN pick a company and then switch in the header', async () => {

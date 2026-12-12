@@ -89,7 +89,7 @@ describe('route-guards', () => {
         requireStaffSession();
       });
 
-      expect(redirect.options.href).toBe('/salon/acme');
+      expect(redirect.options.href).toBe('/salon/acme/bookings');
     });
 
     it('allows ADMIN and STAFF through', () => {

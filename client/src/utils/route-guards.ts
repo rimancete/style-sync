@@ -24,7 +24,7 @@ type LocationPath = LocationHref & {
  * RedirectOptions still wants a typed `to` unless the object is inferred at the
  * `redirect()` call site, so the helper takes the href and asserts once.
  */
-function throwRedirect(href: string): never {
+export function throwRedirect(href: string): never {
   // eslint-disable-next-line @typescript-eslint/only-throw-error
   throw redirect({ href } as Parameters<typeof redirect>[0]);
 }
