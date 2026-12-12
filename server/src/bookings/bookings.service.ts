@@ -470,6 +470,41 @@ export class BookingsService {
   }
 
   /**
+   * Cancel a booking for its owner. Another user's booking in the same salon
+   * is reported as missing so the id cannot be used to probe ownership.
+   * @param id - Booking ID
+   * @param customerId - Customer the request is scoped to
+   * @param userId - Authenticated user who must own the booking
+   */
+  async cancelForCustomer(
+    id: string,
+    customerId: string,
+    userId: string,
+  ): Promise<void> {
+    const booking = await this.db.booking.findFirst({
+      where: { id, customerId },
+    });
+
+    if (booking?.userId !== userId) {
+      throw new NotFoundException('Booking not found');
+    }
+
+    const isCancellableStatus =
+      booking.status === BookingStatus.PENDING ||
+      booking.status === BookingStatus.CONFIRMED;
+    const isFuture = booking.scheduledAt.getTime() > Date.now();
+
+    if (!isCancellableStatus || !isFuture) {
+      throw new ConflictException('Booking cannot be cancelled');
+    }
+
+    await this.db.booking.update({
+      where: { id, customerId },
+      data: { status: BookingStatus.CANCELLED },
+    });
+  }
+
+  /**
    * Cancel a booking (soft delete via status change)
    * @param id - Booking ID
    * @param customerId - Optional customer ID for scoping

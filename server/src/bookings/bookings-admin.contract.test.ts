@@ -326,7 +326,6 @@ describe('Bookings API (Contract Tests)', () => {
     await db.customer.deleteMany({
       where: { OR: [{ id: testCustomer.id }, { id: testCustomer2.id }] },
     });
-    await db.country.deleteMany({ where: { code: 'US' } });
   }
 
   describe('POST /api/bookings (Admin - Create Booking)', () => {
@@ -783,9 +782,116 @@ describe('Bookings API (Contract Tests)', () => {
         .expect(HttpStatus.OK);
 
       expect(response.body.data.bookings.length).toBeGreaterThanOrEqual(2);
-      response.body.data.bookings.forEach((booking: { userId: string }) => {
-        expect(booking.userId).toBe(testUser.id);
+      response.body.data.bookings.forEach(
+        (booking: { userId: string; branchTimezone: string }) => {
+          expect(booking.userId).toBe(testUser.id);
+          expect(booking.branchTimezone).toBe('UTC');
+        },
+      );
+    });
+  });
+
+  describe('DELETE /api/salon/:customerSlug/bookings/:id (Customer - Cancel)', () => {
+    async function createBooking(input: {
+      userId: string;
+      status: 'PENDING' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED';
+      scheduledAt: Date;
+    }) {
+      return db.booking.create({
+        data: {
+          userId: input.userId,
+          customerId: testCustomer.id,
+          branchId: testBranch.id,
+          serviceId: testService.id,
+          professionalId: testProfessional1.id,
+          scheduledAt: input.scheduledAt,
+          totalPrice: 25.0,
+          status: input.status,
+        },
       });
+    }
+
+    function daysFromNow(days: number, hour: number): Date {
+      const date = new Date();
+      date.setDate(date.getDate() + days);
+      date.setHours(hour, 0, 0, 0);
+      return date;
+    }
+
+    it('cancels the owner future pending booking', async () => {
+      const booking = await createBooking({
+        userId: testUser.id,
+        status: 'PENDING',
+        scheduledAt: daysFromNow(7, 14),
+      });
+
+      await request(app.getHttpServer())
+        .delete(`/salon/${testCustomer.urlSlug}/bookings/${booking.id}`)
+        .set('Authorization', clientToken)
+        .expect(HttpStatus.NO_CONTENT);
+
+      const stored = await db.booking.findUnique({ where: { id: booking.id } });
+      expect(stored?.status).toBe('CANCELLED');
+      await db.booking.delete({ where: { id: booking.id } });
+    });
+
+    it('returns 404 when the booking belongs to another client', async () => {
+      const booking = await createBooking({
+        userId: testUser2.id,
+        status: 'PENDING',
+        scheduledAt: daysFromNow(7, 15),
+      });
+
+      await request(app.getHttpServer())
+        .delete(`/salon/${testCustomer.urlSlug}/bookings/${booking.id}`)
+        .set('Authorization', clientToken)
+        .expect(HttpStatus.NOT_FOUND);
+
+      const stored = await db.booking.findUnique({ where: { id: booking.id } });
+      expect(stored?.status).toBe('PENDING');
+      await db.booking.delete({ where: { id: booking.id } });
+    });
+
+    it.each([
+      ['COMPLETED', 7],
+      ['CANCELLED', 8],
+    ] as const)(
+      'returns 409 when the booking is %s',
+      async (status, dayOffset) => {
+        const booking = await createBooking({
+          userId: testUser.id,
+          status,
+          scheduledAt: daysFromNow(dayOffset, 16),
+        });
+
+        await request(app.getHttpServer())
+          .delete(`/salon/${testCustomer.urlSlug}/bookings/${booking.id}`)
+          .set('Authorization', clientToken)
+          .expect(HttpStatus.CONFLICT);
+
+        const stored = await db.booking.findUnique({
+          where: { id: booking.id },
+        });
+        expect(stored?.status).toBe(status);
+        await db.booking.delete({ where: { id: booking.id } });
+      },
+    );
+
+    it('returns 409 when the appointment is in the past', async () => {
+      const booking = await createBooking({
+        userId: testUser.id,
+        status: 'CONFIRMED',
+        scheduledAt: daysFromNow(-1, 10),
+      });
+
+      await request(app.getHttpServer())
+        .delete(`/salon/${testCustomer.urlSlug}/bookings/${booking.id}`)
+        .set('Authorization', clientToken)
+        .expect(HttpStatus.CONFLICT);
+
+      const stored = await db.booking.findUnique({ where: { id: booking.id } });
+      expect(stored?.status).toBe('CONFIRMED');
+      await db.booking.delete({ where: { id: booking.id } });
     });
   });
 });

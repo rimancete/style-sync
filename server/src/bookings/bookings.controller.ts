@@ -469,7 +469,7 @@ export class BookingsController {
   @ApiOperation({
     summary: 'Cancel customer booking',
     description:
-      'Cancel a booking for the current customer (sets status to CANCELLED)',
+      'Cancel a future PENDING or CONFIRMED booking owned by the signed-in client',
   })
   @ApiParam({
     name: 'customerSlug',
@@ -489,13 +489,25 @@ export class BookingsController {
   })
   @ApiResponse({
     status: 404,
-    description: 'Booking not found or does not belong to customer',
+    description: 'Booking not found',
+  })
+  @ApiResponse({
+    status: 409,
+    description: 'Booking is not a future pending or confirmed appointment',
   })
   async removeForCustomer(
     @User() user: AuthenticatedUser,
     @Param('id') id: string,
   ): Promise<void> {
-    return this.bookingsService.cancel(id, user.activeCustomerId);
+    if (!user.userId || !user.activeCustomerId) {
+      throw new BadRequestException('User and customer context are required');
+    }
+
+    return this.bookingsService.cancelForCustomer(
+      id,
+      user.activeCustomerId,
+      user.userId,
+    );
   }
 
   @Get('salon/:customerSlug/availability')
